@@ -1,0 +1,102 @@
+{
+ "checks": {
+  "C-fin": {
+   "ok": true
+  },
+  "C-fvc": {
+   "eer_pct": 1.7817460317460316,
+   "far_pct_with_4_impostors_accepted": 0.0808080808080808,
+   "far_pct_with_5_impostors_accepted": 0.10101010101010101,
+   "n_genuine": 2800,
+   "n_impostor": 4950,
+   "note": "diagnostic: agreement supports a correct run and does not prove one",
+   "ok": true,
+   "published_tar_pct": 95.86,
+   "tar_pct_with_4_impostors_accepted": 95.75,
+   "tar_pct_with_5_impostors_accepted": 95.85714285714285,
+   "tolerance_points": 2.0
+  },
+  "C-input": {
+   "both_copies_match_prepared_md5": true,
+   "n_images": 800,
+   "ok": true
+  },
+  "C-pose": {
+   "finite_three_number_poses": true,
+   "ok": true,
+   "pose_files": {
+    "gallery": 800,
+    "query": 800
+   }
+  },
+  "C-provenance": {
+   "ok": true,
+   "required_models": [
+    "VotingPose.pth",
+    "desc_model.pth.tar",
+    "desc_configs.yaml"
+   ]
+  },
+  "C-self": {
+   "min_self_score": 0.99999976,
+   "ok": true
+  },
+  "C-sep": {
+   "mean_genuine": 0.7074635343182143,
+   "mean_impostor": 0.007413652583466566,
+   "n_genuine": 2800,
+   "n_impostor": 316800,
+   "ok": true
+  },
+  "C-sym": {
+   "max_abs_asymmetry": 0.0,
+   "ok": true
+  },
+  "passed": true
+ },
+ "db": "db3",
+ "environment": {
+  "device_note": "CPU; OMP_NUM_THREADS=MKL_NUM_THREADS=OPENBLAS_NUM_THREADS=1; upstream batch32/workers16; four CUDA-to-CPU transfers only; OpenCV macOS GCD may use multiple threads",
+  "python": "3.13.11",
+  "torch": "2.15.0"
+ },
+ "flare": {
+  "commit": "7894bc53f5b986c2f78020fea1e5a4c26aa7d879",
+  "configuration": "FDD with voting-based pose alignment (extract_VotingPose.py, extract_FDD.py -p VotingPose), no enhancement, real-valued descriptors",
+  "local_patch": {
+   "changed_lines": 12,
+   "files": [
+    "extract_FDD.py",
+    "extract_VotingPose.py"
+   ],
+   "sha256_of_diff_text": "cd824434498e236d9bb3737e5b64d94f619eb8250afd66b0fd7360cc0e82aae0"
+  },
+  "model_files": [
+   {
+    "bytes": 170531285,
+    "file": "VotingPose.pth",
+    "sha256": "0d01f0d987f426f71e84248d247390025ec659c5c2ca4cc5d173e866cb8c7252"
+   },
+   {
+    "bytes": 179879719,
+    "file": "desc_model.pth.tar",
+    "sha256": "4cc3f656be2879f431f3e0d13369db3b2a2eeb6dfcddd336e9933657c194e07a"
+   },
+   {
+    "bytes": 201,
+    "file": "desc_configs.yaml",
+    "sha256": "616df359c8820efeb57ac7bacc7ba349c4403766bcbea3729ebe667c1ba6ecb9"
+   }
+  ],
+  "repository": "https://github.com/Yu-Yy/FLARE.git"
+ },
+ "n_images": 800,
+ "n_input_image_hashes_recorded": 800,
+ "note": "Summary for the public bundle. The full record is not released: it contains the local patch to the third-party FLARE code and local paths. Values are copied from the full record, whose SHA-256 is given.",
+ "outputs_md5": {
+  "fdd_scores.csv": "5f6370c08215cd6ea33aa669167aba35"
+ },
+ "source_sha256": "2c9f22d92c52a9d80c2552c50a5fc9b5d62642a9608bc2e8948dd3ff0bc650c0",
+ "summary_of": "Outputs_r2_fdd/db3/fdd_manifest.json",
+ "symmetrised": "mean of S and its transpose"
+}

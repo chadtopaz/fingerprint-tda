@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-build_release_tree.py — assemble (or check) the release tree of the repository chadtopaz/fingerprint-tda (release 1.1.0).
+build_release_tree.py — assemble (or check) the release tree of the repository chadtopaz/fingerprint-tda (release 1.2.0).
 
     python3 Code/build_release_tree.py build --target <dir> [--final]   # copy the released scripts, the static files and the Results bundle
     python3 Code/build_release_tree.py check --target <dir> [--final]   # every file in <dir> (except .git) must be allowlisted and byte-identical to its
@@ -29,6 +29,11 @@ SCRIPTS = [
     "Code/sensitivity/compare_sensitivity_summaries.py",
     "Code/make_tables.py", "Code/make_figures.R", "Code/make_block_diagram.py", "Code/build_results_bundle.py", "Code/build_release_tree.py",
     "Code_cubical/cubical_ph.R", "Code_cubical/run_cubical_db1.R", "Code_cubical/compare_constructions.R", "Code_cubical/test_cubical_integration.R",
+    # second revision (release 1.2.0)
+    "Code/round2/README_R2.md", "Code/round2/r2_common.R", "Code/round2/r2_allpairs_store.R", "Code/round2/r2_build_run.R", "Code/round2/r2_paired_differences.R",
+    "Code/round2/r2_reverse_transfer.R", "Code/round2/r2_fusion_diagnostics.R", "Code/round2/r2_seed_partition.R", "Code/round2/r2_heldout_calibration.R",
+    "Code/round2/r2_timing.R", "Code/round2/r2_timing_raw.py", "Code/round2/make_tables_r2.py",
+    "Code/round2/fdd/README.md", "Code/round2/fdd/run_fdd.py", "Code/round2/fdd/timing_fdd80.py", "Code/round2/fdd/validate_timing_outputs.py", "Code/round2/fdd/release_summaries.py",
 ]
 # static files: (path under Release/ in the project, path in the release tree)
 STATIC = [

@@ -56,12 +56,20 @@ def run(t):
 print("G1 normal inputs reproduce the project's tables")
 t = scratch_project(); code, out = run(t)
 check(code == 0 and "done" in out, "generator succeeds (exit %d)" % code)
-same = []; names = sorted(f for f in os.listdir(os.path.join(ROOT, "Pattern Recognition", "tables")) if f.endswith(".tex"))
+# This test exercises the first-revision generator, not the separate round-2 generator.
+# Keep the exact 27-fragment expectation while excluding only the documented R2 names.
+project_tables = os.path.join(ROOT, "Pattern Recognition", "tables")
+all_names = sorted(f for f in os.listdir(project_tables) if f.endswith(".tex"))
+r2_names = [f for f in all_names if f.startswith("tab_r2_") or f.endswith("_r2.tex")]
+r2_before = {f: open(os.path.join(project_tables, f), "rb").read() for f in r2_names}
+same = []; names = [f for f in all_names if f not in r2_before]
 for f in names:
     a = open(os.path.join(ROOT, "Pattern Recognition", "tables", f), "rb").read()
     b_path = os.path.join(t, "Pattern Recognition", "tables", f)
     same.append(os.path.exists(b_path) and open(b_path, "rb").read() == a)
 check(len(names) == 27 and all(same), "all %d project tables reproduced byte for byte (%d identical)" % (len(names), sum(same)))
+check(all(open(os.path.join(project_tables, f), "rb").read() == content for f, content in r2_before.items()),
+      "all %d round-2 fragments remain byte-identical" % len(r2_before))
 shutil.rmtree(t)
 
 print("G2 missing degrade manifest")

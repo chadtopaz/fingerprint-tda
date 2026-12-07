@@ -1,0 +1,13 @@
+label,status,note
+paired differences reproduce bootstrap_ci.R (difference),TOLERANCE,max|diff| = 5.55e-17
+paired differences reproduce bootstrap_ci.R (ci_low),TOLERANCE,max|diff| = 5.55e-17
+paired differences reproduce bootstrap_ci.R (ci_high),TOLERANCE,max|diff| = 2.78e-17
+ci_metrics.csv: all 210 reference rows present in the round-2 directory,EXACT,
+ci_metrics.csv: point identical to Outputs_reference_db1_v2,EXACT,
+ci_metrics.csv: ci_low identical to Outputs_reference_db1_v2,EXACT,
+ci_metrics.csv: ci_high identical to Outputs_reference_db1_v2,EXACT,
+ci_paired_differences.csv: all 280 reference rows present in the round-2 directory,EXACT,
+ci_paired_differences.csv: difference identical to Outputs_reference_db1_v2,EXACT,
+ci_paired_differences.csv: ci_low identical to Outputs_reference_db1_v2,EXACT,
+ci_paired_differences.csv: ci_high identical to Outputs_reference_db1_v2,EXACT,
+finger multiplicities identical to the reference bootstrap,EXACT,

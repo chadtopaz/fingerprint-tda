@@ -1,0 +1,2 @@
+stage,n,mean_ms,median_ms,min_ms,max_ms
+feature extraction from the binary image (per image),80,650.0124999999999,650.5000000000009,608.0000000000006,714.9999999999999

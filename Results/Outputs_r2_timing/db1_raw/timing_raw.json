@@ -1,0 +1,25 @@
+{
+  "created": "2026-12-07T07:33:31-0500",
+  "subset": "fingers 1-10, 8 impressions",
+  "n_images": 80,
+  "n_pairs": 3160,
+  "workers": 1,
+  "machine": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+  "processor": "arm",
+  "python": "3.14.6",
+  "enhance_binarise": {
+    "total_s": 111.5619614161551,
+    "ms_per_image": 1394.5245177019387,
+    "note": "includes Python start-up and imports (one process for the 80 images)"
+  },
+  "nbis": {
+    "obtained": true,
+    "extract_total_s": 4.671799375209957,
+    "extract_ms_per_image": 58.39749219012447,
+    "score_total_s": 3.5749637922272086,
+    "n_comparisons": 6400,
+    "score_microseconds_per_comparison": 558.5880925355013,
+    "score_microseconds_per_pair_both_orderings": 1117.1761850710027,
+    "note": "extract = cjpegl + mindtct (+ nfiq) per image as run_nbis_matcher.py does; score = bozorth3, each of the 80 probes against the 80-entry gallery (6,400 comparisons, self-comparisons included); a pair score uses both orderings"
+  }
+}

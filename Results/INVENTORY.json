@@ -1,7 +1,7 @@
 {
- "created": "2026-11-12T06:57:17-0500",
+ "created": "2026-12-07T13:06:28-0500",
  "scope": "final",
- "n_files": 270,
+ "n_files": 365,
  "policy": "(release step 5, 1 Nov 2026): nothing derived from the licensed images at the pixel or pair level is\nshipped \u2014 no image, binary map, degraded image, feature bank, fold cache, pair-score file, bootstrap replicate\nfile or NBIS template/score file. Only files of the kinds below, each of which carries estimates, counts, settings,\nhashes or per-image scalar descriptors. The inventory records each file's sha256, size and source run, and\n`check` fails on any missing, altered or unlisted file and on any forbidden file kind anywhere under the target.",
  "files": [
   {
@@ -1623,6 +1623,576 @@
    "sha256": "ffb3eee3d8214bed6de4aa203c1af473cc2f05fe0519bce2c3de95c6b6abfda3",
    "bytes": 483,
    "source": "pooled AUCs of the ROC figure legend"
+  },
+  {
+   "path": "Outputs_r2_db1/ROUND2_README.txt",
+   "sha256": "91f85cd389b595f0b2192a3ce8741a27eb8e6c942b41ca0da213b98c868b5ee3",
+   "bytes": 504,
+   "source": "round 2, DB1: the reference run's 21 methods plus the histogram controls, position-only LPOT, FDD and FDD + TopoLR"
+  },
+  {
+   "path": "Outputs_r2_db1/fold_metrics_auc_eer.csv",
+   "sha256": "3b2b92a0c8d9a70d3ff5a8c7bb19e2e7f80fc1a0ee5c6790cb46b13c9e3f9c50",
+   "bytes": 7007,
+   "source": "round 2, DB1: the reference run's 21 methods plus the histogram controls, position-only LPOT, FDD and FDD + TopoLR"
+  },
+  {
+   "path": "Outputs_r2_db1/fold_metrics_tar.csv",
+   "sha256": "55943a7a12ec528743679a0e2426901db1190fd3276d234c9273761a6a8b5aef",
+   "bytes": 20305,
+   "source": "round 2, DB1: the reference run's 21 methods plus the histogram controls, position-only LPOT, FDD and FDD + TopoLR"
+  },
+  {
+   "path": "Outputs_r2_db1/round2_fold_metrics.csv",
+   "sha256": "a04a740f100cc4face3072061ae6132f02b8cc7e22d75487addd9fa42e10763a",
+   "bytes": 5963,
+   "source": "round 2, DB1: the reference run's 21 methods plus the histogram controls, position-only LPOT, FDD and FDD + TopoLR"
+  },
+  {
+   "path": "Outputs_r2_db1/fold_cache_index.csv",
+   "sha256": "d391f6ee8c290b98906c7630f5208811f37bbebaed1fd5431a1c042ee5b6d72e",
+   "bytes": 9094,
+   "source": "round 2, DB1: the reference run's 21 methods plus the histogram controls, position-only LPOT, FDD and FDD + TopoLR"
+  },
+  {
+   "path": "Outputs_r2_db1/analysis/ci_metrics.csv",
+   "sha256": "9bc1583565040d92e5ff9e17102e52c64ced50c0c0d88925a1570de743c1603c",
+   "bytes": 29653,
+   "source": "round 2, DB1: the reference run's 21 methods plus the histogram controls, position-only LPOT, FDD and FDD + TopoLR"
+  },
+  {
+   "path": "Outputs_r2_db1/analysis/ci_paired_differences.csv",
+   "sha256": "94308c98f2da8e2e379442c95a54dc9039b1f6457eb90aa877ce32e42f8f24ea",
+   "bytes": 35938,
+   "source": "round 2, DB1: the reference run's 21 methods plus the histogram controls, position-only LPOT, FDD and FDD + TopoLR"
+  },
+  {
+   "path": "Outputs_r2_db1/analysis/ci_metrics_per_fold.csv",
+   "sha256": "9941f18fa91067420dec61d568e90176e3db7bbb4477334cd3862813cd49f95e",
+   "bytes": 108582,
+   "source": "round 2, DB1: the reference run's 21 methods plus the histogram controls, position-only LPOT, FDD and FDD + TopoLR"
+  },
+  {
+   "path": "Outputs_r2_db1/analysis/acceptance_counts.csv",
+   "sha256": "ebdac006483443bfde17096beefd77c446837fdd91784cfcf9ab8f0d746809f8",
+   "bytes": 32868,
+   "source": "round 2, DB1: the reference run's 21 methods plus the histogram controls, position-only LPOT, FDD and FDD + TopoLR"
+  },
+  {
+   "path": "Outputs_r2_db1/analysis/endpoint_stability.csv",
+   "sha256": "0363a7de744c68045bae7ef2a533f35a235bd9639780c3156a8412fab1ce8476",
+   "bytes": 38993,
+   "source": "round 2, DB1: the reference run's 21 methods plus the histogram controls, position-only LPOT, FDD and FDD + TopoLR"
+  },
+  {
+   "path": "Outputs_r2_db1/analysis/bootstrap_settings.txt",
+   "sha256": "34ab0aed79e10514855312a75b4c8e4d32b36705656718388e46b614270bf8ac",
+   "bytes": 1247,
+   "source": "round 2, DB1: the reference run's 21 methods plus the histogram controls, position-only LPOT, FDD and FDD + TopoLR"
+  },
+  {
+   "path": "Outputs_r2_db1/analysis/fusion_eq_fold_metrics.csv",
+   "sha256": "fe6239c4e4f1edde10f09f2fc6a5fcd5a7230468ba0bfdf5db6dc79ad2ece7d5",
+   "bytes": 1113,
+   "source": "round 2, DB1: the reference run's 21 methods plus the histogram controls, position-only LPOT, FDD and FDD + TopoLR"
+  },
+  {
+   "path": "Outputs_r2_db1/analysis/fusion_weights.csv",
+   "sha256": "8c5c1be0369dcb268f1fd4b32be1bcbbbd2280abf040c767d8eefb93d0d948f2",
+   "bytes": 47,
+   "source": "round 2, DB1: the reference run's 21 methods plus the histogram controls, position-only LPOT, FDD and FDD + TopoLR"
+  },
+  {
+   "path": "Outputs_r2_db1/analysis/selfcheck_point_estimates.csv",
+   "sha256": "16a867972af68608e32ebd4557e1be970a2eb6b8b38639d56b8930a65dd110dc",
+   "bytes": 43246,
+   "source": "round 2, DB1: the reference run's 21 methods plus the histogram controls, position-only LPOT, FDD and FDD + TopoLR"
+  },
+  {
+   "path": "Outputs_r2_db1/analysis/r2_paired_differences.csv",
+   "sha256": "ad38f6b3d433a974a38a18c44a084cc5345c1d3df458c29b5d729854bf14ae3b",
+   "bytes": 18484,
+   "source": "round 2, DB1: the reference run's 21 methods plus the histogram controls, position-only LPOT, FDD and FDD + TopoLR"
+  },
+  {
+   "path": "Outputs_r2_db1/analysis/r2_checks.csv",
+   "sha256": "09381be1b7dbc9643e880073e2f4e6bdc585c8b8aa672be7c3f42c31502de4ed",
+   "bytes": 956,
+   "source": "round 2, DB1: the reference run's 21 methods plus the histogram controls, position-only LPOT, FDD and FDD + TopoLR"
+  },
+  {
+   "path": "Outputs_r2_db1/analysis/r2_strongest_histogram.txt",
+   "sha256": "f94d71c01354dd6926bf4d24da7f0ee2ba3d3a2a2806c5462b9c7b1cc4694e17",
+   "bytes": 15,
+   "source": "round 2, DB1: the reference run's 21 methods plus the histogram controls, position-only LPOT, FDD and FDD + TopoLR"
+  },
+  {
+   "path": "Outputs_r2_db3/ROUND2_README.txt",
+   "sha256": "f797be8b4717111bff7f23c764e96c181ef0604a546624b9794bd1a57674d7f8",
+   "bytes": 492,
+   "source": "round 2, DB3: the reference run's 21 methods plus the histogram controls, FDD and FDD + TopoLR"
+  },
+  {
+   "path": "Outputs_r2_db3/fold_metrics_auc_eer.csv",
+   "sha256": "787e616ba2bfcb814bd5b758fc1c1a76088c6eb1fc406f6730c046a426a5b397",
+   "bytes": 6785,
+   "source": "round 2, DB3: the reference run's 21 methods plus the histogram controls, FDD and FDD + TopoLR"
+  },
+  {
+   "path": "Outputs_r2_db3/fold_metrics_tar.csv",
+   "sha256": "c6a622e30598d642075ecd82ad6dfdaa62a6866d951aad044632730526e84ec8",
+   "bytes": 19915,
+   "source": "round 2, DB3: the reference run's 21 methods plus the histogram controls, FDD and FDD + TopoLR"
+  },
+  {
+   "path": "Outputs_r2_db3/round2_fold_metrics.csv",
+   "sha256": "79bebfae559d56119c82710a760d944b855a4b3ae8a8e288aa4b380d5cb89c3a",
+   "bytes": 5398,
+   "source": "round 2, DB3: the reference run's 21 methods plus the histogram controls, FDD and FDD + TopoLR"
+  },
+  {
+   "path": "Outputs_r2_db3/fold_cache_index.csv",
+   "sha256": "e08a58e8a1536aecc47ab5733d06cce53af6db2609be0e28ce8d7dffdd70d09e",
+   "bytes": 8789,
+   "source": "round 2, DB3: the reference run's 21 methods plus the histogram controls, FDD and FDD + TopoLR"
+  },
+  {
+   "path": "Outputs_r2_db3/analysis/ci_metrics.csv",
+   "sha256": "acdf987a80fd741fb31139438173b0fb445a6eaeacd69a504238ce83f106df81",
+   "bytes": 28806,
+   "source": "round 2, DB3: the reference run's 21 methods plus the histogram controls, FDD and FDD + TopoLR"
+  },
+  {
+   "path": "Outputs_r2_db3/analysis/ci_paired_differences.csv",
+   "sha256": "c986b58ebe665323190f8d45599e6ec6854724ec1d702adddd5686670c165e2d",
+   "bytes": 36147,
+   "source": "round 2, DB3: the reference run's 21 methods plus the histogram controls, FDD and FDD + TopoLR"
+  },
+  {
+   "path": "Outputs_r2_db3/analysis/ci_metrics_per_fold.csv",
+   "sha256": "a3fc1fea2fad2edf262ae31b863ec8e8130df86e9ddbcb9609ae0760af89df13",
+   "bytes": 106344,
+   "source": "round 2, DB3: the reference run's 21 methods plus the histogram controls, FDD and FDD + TopoLR"
+  },
+  {
+   "path": "Outputs_r2_db3/analysis/acceptance_counts.csv",
+   "sha256": "f10c6b51415376753c891063e4a88e3edb0c8fc5081dc622e99f67985367634a",
+   "bytes": 31584,
+   "source": "round 2, DB3: the reference run's 21 methods plus the histogram controls, FDD and FDD + TopoLR"
+  },
+  {
+   "path": "Outputs_r2_db3/analysis/endpoint_stability.csv",
+   "sha256": "4d4b9cf4ba8b5101fa39c7ab9a5c926458ca97d9f7646df147d6c8a79a9bce28",
+   "bytes": 37794,
+   "source": "round 2, DB3: the reference run's 21 methods plus the histogram controls, FDD and FDD + TopoLR"
+  },
+  {
+   "path": "Outputs_r2_db3/analysis/bootstrap_settings.txt",
+   "sha256": "34ab0aed79e10514855312a75b4c8e4d32b36705656718388e46b614270bf8ac",
+   "bytes": 1247,
+   "source": "round 2, DB3: the reference run's 21 methods plus the histogram controls, FDD and FDD + TopoLR"
+  },
+  {
+   "path": "Outputs_r2_db3/analysis/fusion_eq_fold_metrics.csv",
+   "sha256": "5d3e2a1ae1894d0ae216fd469b9744d545e21fa076c6dc9f519b71a658492f2e",
+   "bytes": 1022,
+   "source": "round 2, DB3: the reference run's 21 methods plus the histogram controls, FDD and FDD + TopoLR"
+  },
+  {
+   "path": "Outputs_r2_db3/analysis/fusion_weights.csv",
+   "sha256": "d6dcb64da145a9aad1000be5709e5b5a90af6b0df98b292176025e20adf0fc0a",
+   "bytes": 47,
+   "source": "round 2, DB3: the reference run's 21 methods plus the histogram controls, FDD and FDD + TopoLR"
+  },
+  {
+   "path": "Outputs_r2_db3/analysis/selfcheck_point_estimates.csv",
+   "sha256": "b515f2883e4ab9424d3ebb4b5a5b5a10f0389b7724cc70512645ec47233f5341",
+   "bytes": 42366,
+   "source": "round 2, DB3: the reference run's 21 methods plus the histogram controls, FDD and FDD + TopoLR"
+  },
+  {
+   "path": "Outputs_r2_db3/analysis/r2_paired_differences.csv",
+   "sha256": "937c66e182346090d6f907e73bbbdb7654a97885d91f76503f0955c41974fb4c",
+   "bytes": 16177,
+   "source": "round 2, DB3: the reference run's 21 methods plus the histogram controls, FDD and FDD + TopoLR"
+  },
+  {
+   "path": "Outputs_r2_db3/analysis/r2_checks.csv",
+   "sha256": "b6d0d89a6354faf2a21b6137d026c597aad6fe886b7285cf6da469ad4a0870f4",
+   "bytes": 956,
+   "source": "round 2, DB3: the reference run's 21 methods plus the histogram controls, FDD and FDD + TopoLR"
+  },
+  {
+   "path": "Outputs_r2_db3/analysis/r2_strongest_histogram.txt",
+   "sha256": "f94d71c01354dd6926bf4d24da7f0ee2ba3d3a2a2806c5462b9c7b1cc4694e17",
+   "bytes": 15,
+   "source": "round 2, DB3: the reference run's 21 methods plus the histogram controls, FDD and FDD + TopoLR"
+  },
+  {
+   "path": "Outputs_db1_transfer/analysis/ci_transfer_minus_replication.csv",
+   "sha256": "4ab347130bba86e80f29ec59fcece5f7fb42112c42391f20297c4ef6c11cedb0",
+   "bytes": 65118,
+   "source": "round 2: DB3-fitted models applied to DB1, frozen DB3 thresholds"
+  },
+  {
+   "path": "Outputs_db1_transfer/transfer_fold_metrics.csv",
+   "sha256": "fc66f677bd0a87c2eee112d59208e7eadbf26a27854294256a0da1b5ea7cc411",
+   "bytes": 49500,
+   "source": "round 2: DB3-fitted models applied to DB1, frozen DB3 thresholds"
+  },
+  {
+   "path": "Outputs_db1_transfer/fold_metrics_auc_eer.csv",
+   "sha256": "663ef9ebd28b1ee5d2c98697f701602906917dcd48f7f729c9402be670789a71",
+   "bytes": 4130,
+   "source": "round 2: DB3-fitted models applied to DB1, frozen DB3 thresholds"
+  },
+  {
+   "path": "Outputs_db1_transfer/fold_metrics_tar.csv",
+   "sha256": "775e0d448e8b7c2f778d70fe40f72168f6aea042decb25a4ca0cbcb6daeb282c",
+   "bytes": 11346,
+   "source": "round 2: DB3-fitted models applied to DB1, frozen DB3 thresholds"
+  },
+  {
+   "path": "Outputs_db1_transfer/TRANSFER_README.txt",
+   "sha256": "2abfc1478a58f1dfc6df77c31303b3f74cd2748ef7216bd4bc1c53da4ac814e7",
+   "bytes": 926,
+   "source": "round 2: DB3-fitted models applied to DB1, frozen DB3 thresholds"
+  },
+  {
+   "path": "Outputs_db1_transfer/ROUND2_README.txt",
+   "sha256": "98ec8d3388b1a72712e8b15297a2660b1d7e3df1a57a59760b16d3bd4974ac3f",
+   "bytes": 372,
+   "source": "round 2: DB3-fitted models applied to DB1, frozen DB3 thresholds"
+  },
+  {
+   "path": "Outputs_db1_transfer/REVERSE_TRANSFER_SCRIPT_AS_RUN.R",
+   "sha256": "57f5c02b225f2dd0afe7d1041d6775f994b40c3ae6cadd1f25a4029b19facad4",
+   "bytes": 20205,
+   "source": "round 2: DB3-fitted models applied to DB1, frozen DB3 thresholds"
+  },
+  {
+   "path": "Outputs_db1_transfer/analysis/ci_metrics.csv",
+   "sha256": "bb1198c68a1a8493c7b8c6ef951c610654f8f01857b54fb76e407d7174237675",
+   "bytes": 15983,
+   "source": "round 2: DB3-fitted models applied to DB1, frozen DB3 thresholds"
+  },
+  {
+   "path": "Outputs_db1_transfer/analysis/ci_paired_differences.csv",
+   "sha256": "368597ff015757a52881494e8f374afd56cc6ffa5324f4b2df92beba2047105f",
+   "bytes": 19632,
+   "source": "round 2: DB3-fitted models applied to DB1, frozen DB3 thresholds"
+  },
+  {
+   "path": "Outputs_db1_transfer/analysis/ci_metrics_per_fold.csv",
+   "sha256": "3f9a46f078063a414529020b38cf743f49640260367388236f60f9b902cd211e",
+   "bytes": 52973,
+   "source": "round 2: DB3-fitted models applied to DB1, frozen DB3 thresholds"
+  },
+  {
+   "path": "Outputs_db1_transfer/analysis/acceptance_counts.csv",
+   "sha256": "886be78a7ecd3dcf843b6bbccf243d855a912241092b9b7aeb0bd00f407abf60",
+   "bytes": 18787,
+   "source": "round 2: DB3-fitted models applied to DB1, frozen DB3 thresholds"
+  },
+  {
+   "path": "Outputs_db1_transfer/analysis/endpoint_stability.csv",
+   "sha256": "f26f7c391058258715bc501a25d4bca17df11a9a92db2b4f8bdca3aed5e26af3",
+   "bytes": 20279,
+   "source": "round 2: DB3-fitted models applied to DB1, frozen DB3 thresholds"
+  },
+  {
+   "path": "Outputs_db1_transfer/analysis/bootstrap_settings.txt",
+   "sha256": "34ab0aed79e10514855312a75b4c8e4d32b36705656718388e46b614270bf8ac",
+   "bytes": 1247,
+   "source": "round 2: DB3-fitted models applied to DB1, frozen DB3 thresholds"
+  },
+  {
+   "path": "Outputs_db1_transfer/analysis/fusion_eq_fold_metrics.csv",
+   "sha256": "6501369591fad49501fb993dc4a9706217584eab8dff235d753a62e8a4c39794",
+   "bytes": 927,
+   "source": "round 2: DB3-fitted models applied to DB1, frozen DB3 thresholds"
+  },
+  {
+   "path": "Outputs_db1_transfer/analysis/fusion_weights.csv",
+   "sha256": "d6dcb64da145a9aad1000be5709e5b5a90af6b0df98b292176025e20adf0fc0a",
+   "bytes": 47,
+   "source": "round 2: DB3-fitted models applied to DB1, frozen DB3 thresholds"
+  },
+  {
+   "path": "Outputs_db1_transfer/analysis/selfcheck_point_estimates.csv",
+   "sha256": "a911ded1d6bca208031289bab8f8452d66476d59b94d6aae0929d77d38e83ef6",
+   "bytes": 27235,
+   "source": "round 2: DB3-fitted models applied to DB1, frozen DB3 thresholds"
+  },
+  {
+   "path": "Outputs_db1_transfer_recal/fold_metrics_auc_eer.csv",
+   "sha256": "663ef9ebd28b1ee5d2c98697f701602906917dcd48f7f729c9402be670789a71",
+   "bytes": 4130,
+   "source": "round 2: DB3-fitted models applied to DB1, thresholds re-estimated on DB1 training impostors"
+  },
+  {
+   "path": "Outputs_db1_transfer_recal/fold_metrics_tar.csv",
+   "sha256": "8bf11448315c8ed28c640efea9c51269140b6dd82d625afbd1656ae035935d83",
+   "bytes": 11836,
+   "source": "round 2: DB3-fitted models applied to DB1, thresholds re-estimated on DB1 training impostors"
+  },
+  {
+   "path": "Outputs_db1_transfer_recal/TRANSFER_README.txt",
+   "sha256": "82d4ee3fb14dc837a20100cebdbc4497a9fde8f9e12ca1d12c8b0b8962d94e5f",
+   "bytes": 946,
+   "source": "round 2: DB3-fitted models applied to DB1, thresholds re-estimated on DB1 training impostors"
+  },
+  {
+   "path": "Outputs_db1_transfer_recal/ROUND2_README.txt",
+   "sha256": "98ec8d3388b1a72712e8b15297a2660b1d7e3df1a57a59760b16d3bd4974ac3f",
+   "bytes": 372,
+   "source": "round 2: DB3-fitted models applied to DB1, thresholds re-estimated on DB1 training impostors"
+  },
+  {
+   "path": "Outputs_db1_transfer_recal/REVERSE_TRANSFER_SCRIPT_AS_RUN.R",
+   "sha256": "57f5c02b225f2dd0afe7d1041d6775f994b40c3ae6cadd1f25a4029b19facad4",
+   "bytes": 20205,
+   "source": "round 2: DB3-fitted models applied to DB1, thresholds re-estimated on DB1 training impostors"
+  },
+  {
+   "path": "Outputs_db1_transfer_recal/analysis/ci_metrics.csv",
+   "sha256": "b8914f3e3aedf866829cdc152d3040f39520ec141db89c054d118c7cf88dcc2a",
+   "bytes": 17459,
+   "source": "round 2: DB3-fitted models applied to DB1, thresholds re-estimated on DB1 training impostors"
+  },
+  {
+   "path": "Outputs_db1_transfer_recal/analysis/ci_paired_differences.csv",
+   "sha256": "7eaf2e4a5645a811115e26544322eddacd37be09c2545b09d9ba0f8602167941",
+   "bytes": 20337,
+   "source": "round 2: DB3-fitted models applied to DB1, thresholds re-estimated on DB1 training impostors"
+  },
+  {
+   "path": "Outputs_db1_transfer_recal/analysis/ci_metrics_per_fold.csv",
+   "sha256": "7bea9dc71a11549d5d01c9f72d4fdef4ecc228c686439337c572a46579aa38a1",
+   "bytes": 63350,
+   "source": "round 2: DB3-fitted models applied to DB1, thresholds re-estimated on DB1 training impostors"
+  },
+  {
+   "path": "Outputs_db1_transfer_recal/analysis/acceptance_counts.csv",
+   "sha256": "ca00969e58428e9c0cce9fe54ef5d9d9be268b7b861569d4efc0e0c0d0270c87",
+   "bytes": 19325,
+   "source": "round 2: DB3-fitted models applied to DB1, thresholds re-estimated on DB1 training impostors"
+  },
+  {
+   "path": "Outputs_db1_transfer_recal/analysis/endpoint_stability.csv",
+   "sha256": "ac0c6dad3e37e2ce8f0dfdb691428515169068f161ce7a2b18912e4b5208c903",
+   "bytes": 23169,
+   "source": "round 2: DB3-fitted models applied to DB1, thresholds re-estimated on DB1 training impostors"
+  },
+  {
+   "path": "Outputs_db1_transfer_recal/analysis/bootstrap_settings.txt",
+   "sha256": "34ab0aed79e10514855312a75b4c8e4d32b36705656718388e46b614270bf8ac",
+   "bytes": 1247,
+   "source": "round 2: DB3-fitted models applied to DB1, thresholds re-estimated on DB1 training impostors"
+  },
+  {
+   "path": "Outputs_db1_transfer_recal/analysis/fusion_eq_fold_metrics.csv",
+   "sha256": "828752a709e30719f292211e11aa14543faa45bd48802f12799848285dd1944f",
+   "bytes": 1093,
+   "source": "round 2: DB3-fitted models applied to DB1, thresholds re-estimated on DB1 training impostors"
+  },
+  {
+   "path": "Outputs_db1_transfer_recal/analysis/fusion_weights.csv",
+   "sha256": "d6dcb64da145a9aad1000be5709e5b5a90af6b0df98b292176025e20adf0fc0a",
+   "bytes": 47,
+   "source": "round 2: DB3-fitted models applied to DB1, thresholds re-estimated on DB1 training impostors"
+  },
+  {
+   "path": "Outputs_db1_transfer_recal/analysis/selfcheck_point_estimates.csv",
+   "sha256": "d0ec44d8fdc6dd7611cc695d4fec0f0c9b838cd0f1ce2b74603eb253fcf8ee6a",
+   "bytes": 26974,
+   "source": "round 2: DB3-fitted models applied to DB1, thresholds re-estimated on DB1 training impostors"
+  },
+  {
+   "path": "Outputs_r2_diagnostics/fusion_diagnostics_summary.csv",
+   "sha256": "3f77afc55b9816d2759629c768668b11264299f9dc1469c18b66766c7388df05",
+   "bytes": 1485,
+   "source": "round 2: diagnostics of the TopoLR / LPOT fusion from stored scores (aggregates per fold and per weight)"
+  },
+  {
+   "path": "Outputs_r2_diagnostics/fusion_diagnostics_per_fold.csv",
+   "sha256": "c79ddbf2126ca2338771b2558617f9fdd9aeadf1ea4ddb7c4edd0d864cac8d38",
+   "bytes": 1181,
+   "source": "round 2: diagnostics of the TopoLR / LPOT fusion from stored scores (aggregates per fold and per weight)"
+  },
+  {
+   "path": "Outputs_r2_diagnostics/fusion_weight_objective_summary.csv",
+   "sha256": "0b9e6971e42a8c310349d23b5075be3cface8ff0bcc542dbf6a2660f8ee29068",
+   "bytes": 1476,
+   "source": "round 2: diagnostics of the TopoLR / LPOT fusion from stored scores (aggregates per fold and per weight)"
+  },
+  {
+   "path": "Outputs_r2_diagnostics/fusion_weight_objective_curves.csv",
+   "sha256": "8485a648132e8448b32e1b3e1cc0b7d315fe4865eeb0a8cb4724f2c023c743f9",
+   "bytes": 43633,
+   "source": "round 2: diagnostics of the TopoLR / LPOT fusion from stored scores (aggregates per fold and per weight)"
+  },
+  {
+   "path": "Outputs_r2_diagnostics/diagnostics_checks.csv",
+   "sha256": "7ab33c1b0ebb6dbe3c9753c22c0442c5cd40c8c7a765ea3d27c4c7d5eeb8680a",
+   "bytes": 969,
+   "source": "round 2: diagnostics of the TopoLR / LPOT fusion from stored scores (aggregates per fold and per weight)"
+  },
+  {
+   "path": "Outputs_r2_variability/db1/variability_ranges.csv",
+   "sha256": "8d58324f2c6bb11e6bf4fdee6c39d71c19ca2c231486e1eb66d9b2e4c57c5b4c",
+   "bytes": 9828,
+   "source": "round 2: training-seed and partition sensitivity, db1"
+  },
+  {
+   "path": "Outputs_r2_variability/db1/variability_design_means.csv",
+   "sha256": "90cb5073d23df15b0289bc487e107645a46efcb9a7a27772ecfd02fb1fbfbaca",
+   "bytes": 3058,
+   "source": "round 2: training-seed and partition sensitivity, db1"
+  },
+  {
+   "path": "Outputs_r2_variability/db1/variability_fold_metrics.csv",
+   "sha256": "66238894306116ded0d5b1ed604672c3a76b537fda610e7e31c33b185d360a28",
+   "bytes": 23747,
+   "source": "round 2: training-seed and partition sensitivity, db1"
+  },
+  {
+   "path": "Outputs_r2_variability/db1/variability_checks.csv",
+   "sha256": "a113174a3040cb9d0bf3b580abcd708458fae4b01a0bc7f7c0f1890a6dc7097f",
+   "bytes": 2967,
+   "source": "round 2: training-seed and partition sensitivity, db1"
+  },
+  {
+   "path": "Outputs_r2_calibration/db1/calibration_summary.csv",
+   "sha256": "e6c5376e6d5685bb28e483b50374736a976ef28da05f2961f96457e6e951d65d",
+   "bytes": 6781,
+   "source": "round 2: calibration on held-out training fingers, db1"
+  },
+  {
+   "path": "Outputs_r2_calibration/db1/calibration_fold_metrics.csv",
+   "sha256": "373c518282aede4533e469b63b6e661d299a9db19adc52c3d47475eaee8067d0",
+   "bytes": 6242,
+   "source": "round 2: calibration on held-out training fingers, db1"
+  },
+  {
+   "path": "Outputs_r2_calibration/db1/calibration_split.csv",
+   "sha256": "54bd362fc5a959654eee0b3247c1f97e7c67537b1ecc95ed9bd9e76b1ea654c6",
+   "bytes": 356,
+   "source": "round 2: calibration on held-out training fingers, db1"
+  },
+  {
+   "path": "Outputs_r2_calibration/db1/calibration_thresholds.csv",
+   "sha256": "5d76e22c23ef51fe652056ab9d39fec7f87779c2280aeac8b2e7d32a7160ea6a",
+   "bytes": 5132,
+   "source": "round 2: calibration on held-out training fingers, db1"
+  },
+  {
+   "path": "Outputs_r2_calibration/db1/calibration_checks.csv",
+   "sha256": "02cbc1e89e7528285d717d7debca8ed9ddb6cb6fa2b214d58198aba1acc67083",
+   "bytes": 2739,
+   "source": "round 2: calibration on held-out training fingers, db1"
+  },
+  {
+   "path": "Outputs_r2_fdd/db1/fdd_provenance_summary.json",
+   "sha256": "782ba944405413423cfa4bd5467fea3ebd23a6defa30372787b69ae9b7849cc5",
+   "bytes": 2724,
+   "source": "round 2: learned reference (FDD), what was run and the checks it passed; licence-clean summary of the unreleased manifest, db1"
+  },
+  {
+   "path": "Outputs_r2_variability/db3/variability_ranges.csv",
+   "sha256": "4d654ddc77e0dc1746df87b2b99500a52e36309cfe2f629e23c91b62777c7cac",
+   "bytes": 9859,
+   "source": "round 2: training-seed and partition sensitivity, db3"
+  },
+  {
+   "path": "Outputs_r2_variability/db3/variability_design_means.csv",
+   "sha256": "21885ad9016ca9f21b18182d91c99c0a0285a26f5e91c03a366e98517d4ec9cc",
+   "bytes": 3142,
+   "source": "round 2: training-seed and partition sensitivity, db3"
+  },
+  {
+   "path": "Outputs_r2_variability/db3/variability_fold_metrics.csv",
+   "sha256": "3baedba04560009767f6438c3e222332a75c6ae4c1da4dc23acd6d7b69856fc0",
+   "bytes": 23423,
+   "source": "round 2: training-seed and partition sensitivity, db3"
+  },
+  {
+   "path": "Outputs_r2_variability/db3/variability_checks.csv",
+   "sha256": "38b4bc9c33715445d438bcf0ec468221f4946a48d572b03267c17f6a4aea2f30",
+   "bytes": 3087,
+   "source": "round 2: training-seed and partition sensitivity, db3"
+  },
+  {
+   "path": "Outputs_r2_calibration/db3/calibration_summary.csv",
+   "sha256": "c3e57b808feaf9251bff9fcac4c607690732ceb92ceb29a7f9246e7de3fdf998",
+   "bytes": 6912,
+   "source": "round 2: calibration on held-out training fingers, db3"
+  },
+  {
+   "path": "Outputs_r2_calibration/db3/calibration_fold_metrics.csv",
+   "sha256": "2dddfb0f91e3f897e74e380b821ff33a20e5778052fd00ffa1a27e0aa2bb0517",
+   "bytes": 5977,
+   "source": "round 2: calibration on held-out training fingers, db3"
+  },
+  {
+   "path": "Outputs_r2_calibration/db3/calibration_split.csv",
+   "sha256": "54bd362fc5a959654eee0b3247c1f97e7c67537b1ecc95ed9bd9e76b1ea654c6",
+   "bytes": 356,
+   "source": "round 2: calibration on held-out training fingers, db3"
+  },
+  {
+   "path": "Outputs_r2_calibration/db3/calibration_thresholds.csv",
+   "sha256": "ef46589a1e4791c92f8ac5b8867a9b4c36890f823c7d5f97ae694b7a3b799fc6",
+   "bytes": 5145,
+   "source": "round 2: calibration on held-out training fingers, db3"
+  },
+  {
+   "path": "Outputs_r2_calibration/db3/calibration_checks.csv",
+   "sha256": "28a2245c331635fbc5c6690b9f3b34ee52701967165db1b54604ed5d1104a9d6",
+   "bytes": 2692,
+   "source": "round 2: calibration on held-out training fingers, db3"
+  },
+  {
+   "path": "Outputs_r2_fdd/db3/fdd_provenance_summary.json",
+   "sha256": "cd1fe19f832c7bfe03824b1927bbc741189a9697a1f6e3144509fbc057388511",
+   "bytes": 2958,
+   "source": "round 2: learned reference (FDD), what was run and the checks it passed; licence-clean summary of the unreleased manifest, db3"
+  },
+  {
+   "path": "Outputs_r2_timing/db1/timing_per_image.csv",
+   "sha256": "5d67387457388bd7b6c40c8cb023cc971142b7625b8a6cf9f987cab6dc517c22",
+   "bytes": 168,
+   "source": "round 2: timing from the raw image on the 80-image subset (ours, NBIS, FDD); the FDD file is the licence-clean summary of the unreleased timing record"
+  },
+  {
+   "path": "Outputs_r2_timing/db1/timing_per_pair.csv",
+   "sha256": "18f94a0c7aa1cfd6135848ba46d107b6a035abb010e8a8e9fd714bd8a91bda70",
+   "bytes": 405,
+   "source": "round 2: timing from the raw image on the 80-image subset (ours, NBIS, FDD); the FDD file is the licence-clean summary of the unreleased timing record"
+  },
+  {
+   "path": "Outputs_r2_timing/db1/timing_environment.txt",
+   "sha256": "c886852a05397af555ab53e3f78fc2d1494a4db4b921877eb9cf2fcf1d6d0c33",
+   "bytes": 607,
+   "source": "round 2: timing from the raw image on the 80-image subset (ours, NBIS, FDD); the FDD file is the licence-clean summary of the unreleased timing record"
+  },
+  {
+   "path": "Outputs_r2_timing/db1/timing_checks.csv",
+   "sha256": "81c628bf7de9bf69dcc5c30ac832de1a89846d305e6e79ea413059708acb5e88",
+   "bytes": 96,
+   "source": "round 2: timing from the raw image on the 80-image subset (ours, NBIS, FDD); the FDD file is the licence-clean summary of the unreleased timing record"
+  },
+  {
+   "path": "Outputs_r2_timing/db1_raw/timing_raw.json",
+   "sha256": "fbb11023eb5df5be1faf740d8718e745fbc568f27f71444c577add0f1b2e0313",
+   "bytes": 986,
+   "source": "round 2: timing from the raw image on the 80-image subset (ours, NBIS, FDD); the FDD file is the licence-clean summary of the unreleased timing record"
+  },
+  {
+   "path": "Outputs_r2_timing/db1_fdd/timing_summary.json",
+   "sha256": "2def4a8381e352d3c888b2163315b9727bda110db5897f5ce1b6f061baaff946",
+   "bytes": 3754,
+   "source": "round 2: timing from the raw image on the 80-image subset (ours, NBIS, FDD); the FDD file is the licence-clean summary of the unreleased timing record"
   }
  ]
 }

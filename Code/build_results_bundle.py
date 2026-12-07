@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
 build_results_bundle.py — the released Results/ bundle: the aggregate, pixel-free files from which every table of
-the article and supplement is formatted (Code/make_tables.py --source-root Results), plus the per-run summary
+the article and supplement is formatted (Code/make_tables.py --source-root Results; for the tables added in the second
+revision, Code/round2/make_tables_r2.py --source-root Results), plus the per-run summary
 files, the calibration record of the degradation experiment and the preprocessing manifests. Each file is copied
 to Results/<its project-relative path>, so every script's path contract holds unchanged under --source-root.
 
@@ -65,6 +66,27 @@ add(["Data/FVC2000_binary_degraded/%s/preprocess_manifest.json" % c for c in TIE
 add(["Data/FVC2000_binary_regen/preprocess_manifest.json", "Data/FVC2002_DB3_binary/preprocess_manifest.json"], "preprocessing manifests of the canonical binaries (enhancer version, per-image hashes): the check for a reproduced preprocessing")
 add(["Outputs_figures/fig_roc_pooled_auc.csv"], "pooled AUCs of the ROC figure legend")
 
+# ---- second revision (release 1.2.0): the round-2 analyses of Code/round2/ (tables: Code/round2/make_tables_r2.py)
+R2_ANALYSIS = ANALYSIS + ["analysis/r2_paired_differences.csv", "analysis/r2_checks.csv", "analysis/r2_strongest_histogram.txt"]
+for d, src in (("Outputs_r2_db1", "round 2, DB1: the reference run's 21 methods plus the histogram controls, position-only LPOT, FDD and FDD + TopoLR"),
+               ("Outputs_r2_db3", "round 2, DB3: the reference run's 21 methods plus the histogram controls, FDD and FDD + TopoLR")):
+    add([d + "/" + f for f in ["ROUND2_README.txt", "fold_metrics_auc_eer.csv", "fold_metrics_tar.csv", "round2_fold_metrics.csv", "fold_cache_index.csv"] + R2_ANALYSIS], src)
+add(["Outputs_db1_transfer/" + f for f in ["analysis/ci_transfer_minus_replication.csv", "transfer_fold_metrics.csv", "fold_metrics_auc_eer.csv", "fold_metrics_tar.csv",
+                                           "TRANSFER_README.txt", "ROUND2_README.txt", "REVERSE_TRANSFER_SCRIPT_AS_RUN.R"] + ANALYSIS], "round 2: DB3-fitted models applied to DB1, frozen DB3 thresholds")
+add(["Outputs_db1_transfer_recal/" + f for f in ["fold_metrics_auc_eer.csv", "fold_metrics_tar.csv", "TRANSFER_README.txt", "ROUND2_README.txt", "REVERSE_TRANSFER_SCRIPT_AS_RUN.R"] + ANALYSIS],
+    "round 2: DB3-fitted models applied to DB1, thresholds re-estimated on DB1 training impostors")
+add(["Outputs_r2_diagnostics/" + f for f in ["fusion_diagnostics_summary.csv", "fusion_diagnostics_per_fold.csv", "fusion_weight_objective_summary.csv",
+                                             "fusion_weight_objective_curves.csv", "diagnostics_checks.csv"]], "round 2: diagnostics of the TopoLR / LPOT fusion from stored scores (aggregates per fold and per weight)")
+for db in ("db1", "db3"):
+    add(["Outputs_r2_variability/%s/%s" % (db, f) for f in ("variability_ranges.csv", "variability_design_means.csv", "variability_fold_metrics.csv", "variability_checks.csv")],
+        "round 2: training-seed and partition sensitivity, " + db)
+    add(["Outputs_r2_calibration/%s/%s" % (db, f) for f in ("calibration_summary.csv", "calibration_fold_metrics.csv", "calibration_split.csv", "calibration_thresholds.csv", "calibration_checks.csv")],
+        "round 2: calibration on held-out training fingers, " + db)
+    add(["Outputs_r2_fdd/%s/fdd_provenance_summary.json" % db], "round 2: learned reference (FDD), what was run and the checks it passed; licence-clean summary of the unreleased manifest, " + db)
+add(["Outputs_r2_timing/db1/" + f for f in ("timing_per_image.csv", "timing_per_pair.csv", "timing_environment.txt", "timing_checks.csv")] +
+    ["Outputs_r2_timing/db1_raw/timing_raw.json", "Outputs_r2_timing/db1_fdd/timing_summary.json"],
+    "round 2: timing from the raw image on the 80-image subset (ours, NBIS, FDD); the FDD file is the licence-clean summary of the unreleased timing record")
+
 METHODS = ["DT_L2", "DT_L2_150", "GlobalBetti_L1", "GlobalPI_L2", "V23_full", "V23_globalOnly", "V23_localOnly", "V23_noTopK",
            "OT", "OT_noGeo", "OT_noDustbin", "OT_ridgeOnly", "OT_valleyOnly", "Fusion_eq", "Fusion"]
 METRICS = ["AUC", "EER", "TAR@0.001", "TAR@0.002", "TAR@0.005", "TAR@0.01", "realisedFAR@0.001", "realisedFAR@0.002", "realisedFAR@0.005", "realisedFAR@0.01"]
@@ -110,7 +132,9 @@ def scope_problems(root):
 
 
 FORBIDDEN_EXT = (".png", ".tif", ".tiff", ".jpg", ".jpeg", ".rds", ".rda", ".RData", ".npy", ".npz", ".xyt", ".min", ".qm", ".dm", ".hcm")
-FORBIDDEN_NAMES = ("scores_raw.csv", "aligned_pair_diagnostics.csv", "bootstrap_replicates.rds")
+FORBIDDEN_NAMES = ("scores_raw.csv", "aligned_pair_diagnostics.csv", "bootstrap_replicates.rds",
+                   # second revision: pair-level score matrices of the learned reference, and records that contain third-party code or bind such matrices
+                   "fdd_scores.csv", "raw_full_scores.csv", "raw_timed_scores.csv", "fdd_manifest.json", "timing_manifest.json", "timing_validation_v2.json")
 FORBIDDEN_DIRS = ("cache",)
 
 

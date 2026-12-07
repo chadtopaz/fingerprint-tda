@@ -1,0 +1,5 @@
+Written by Code/round2/r2_timing.R on 2026-12-07 07:32:53; FVC2000 DB1; subset: fingers 1-10 (80 images, 3,160 pairs).
+machine: Darwin 25.5.0 arm64 | cpu: Apple M2 Ultra
+R: R version 4.5.3 (2026-03-11) | BLAS: /Library/Frameworks/R.framework/Versions/4.5-arm64/Resources/lib/libRblas.0.dylib | LAPACK: /Library/Frameworks/R.framework/Versions/4.5-arm64/Resources/lib/libRlapack.dylib
+R ran as one process (future::plan(sequential)); a threaded BLAS may use several cores inside matrix products.
+Per-image time excludes enhancement and binarisation of the raw image (see r2_timing_raw.py) and model loading.

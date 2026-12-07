@@ -1,0 +1,41 @@
+label,status,note
+fold 1 V23_full test scores  == stored (refit with the reported seed),EXACT,
+fold 1 Fusion_eq test scores == stored,EXACT,
+"fold 1 DT_L2_150_clamped  AUC, EER, TAR == reported",TOLERANCE,max|diff| = 6.94e-18
+"fold 1 GlobalBetti_L1     AUC, EER, TAR == reported",TOLERANCE,max|diff| = 2.78e-17
+"fold 1 GlobalPI_L2        AUC, EER, TAR == reported",TOLERANCE,max|diff| = 3.47e-18
+"fold 1 V23_full           AUC, EER, TAR == reported",EXACT,
+"fold 1 OT                 AUC, EER, TAR == reported",EXACT,
+"fold 1 Fusion_eq          AUC, EER, TAR == reported",EXACT,
+fold 2 V23_full test scores  == stored (refit with the reported seed),EXACT,
+fold 2 Fusion_eq test scores == stored,EXACT,
+"fold 2 DT_L2_150_clamped  AUC, EER, TAR == reported",TOLERANCE,max|diff| = 1.39e-17
+"fold 2 GlobalBetti_L1     AUC, EER, TAR == reported",EXACT,
+"fold 2 GlobalPI_L2        AUC, EER, TAR == reported",EXACT,
+"fold 2 V23_full           AUC, EER, TAR == reported",TOLERANCE,max|diff| = 2.78e-17
+"fold 2 OT                 AUC, EER, TAR == reported",EXACT,
+"fold 2 Fusion_eq          AUC, EER, TAR == reported",TOLERANCE,max|diff| = 5.55e-17
+fold 3 V23_full test scores  == stored (refit with the reported seed),EXACT,
+fold 3 Fusion_eq test scores == stored,EXACT,
+"fold 3 DT_L2_150_clamped  AUC, EER, TAR == reported",TOLERANCE,max|diff| = 1.39e-17
+"fold 3 GlobalBetti_L1     AUC, EER, TAR == reported",EXACT,
+"fold 3 GlobalPI_L2        AUC, EER, TAR == reported",TOLERANCE,max|diff| = 1.39e-17
+"fold 3 V23_full           AUC, EER, TAR == reported",TOLERANCE,max|diff| = 1.11e-16
+"fold 3 OT                 AUC, EER, TAR == reported",EXACT,
+"fold 3 Fusion_eq          AUC, EER, TAR == reported",TOLERANCE,max|diff| = 1.11e-16
+fold 4 V23_full test scores  == stored (refit with the reported seed),EXACT,
+fold 4 Fusion_eq test scores == stored,EXACT,
+"fold 4 DT_L2_150_clamped  AUC, EER, TAR == reported",TOLERANCE,max|diff| = 6.94e-18
+"fold 4 GlobalBetti_L1     AUC, EER, TAR == reported",TOLERANCE,max|diff| = 1.11e-16
+"fold 4 GlobalPI_L2        AUC, EER, TAR == reported",TOLERANCE,max|diff| = 1.39e-17
+"fold 4 V23_full           AUC, EER, TAR == reported",TOLERANCE,max|diff| = 2.78e-17
+"fold 4 OT                 AUC, EER, TAR == reported",TOLERANCE,max|diff| = 2.78e-17
+"fold 4 Fusion_eq          AUC, EER, TAR == reported",TOLERANCE,max|diff| = 5.55e-17
+fold 5 V23_full test scores  == stored (refit with the reported seed),EXACT,
+fold 5 Fusion_eq test scores == stored,EXACT,
+"fold 5 DT_L2_150_clamped  AUC, EER, TAR == reported",TOLERANCE,max|diff| = 1.39e-17
+"fold 5 GlobalBetti_L1     AUC, EER, TAR == reported",TOLERANCE,max|diff| = 2.78e-17
+"fold 5 GlobalPI_L2        AUC, EER, TAR == reported",TOLERANCE,max|diff| = 2.78e-17
+"fold 5 V23_full           AUC, EER, TAR == reported",TOLERANCE,max|diff| = 1.39e-17
+"fold 5 OT                 AUC, EER, TAR == reported",EXACT,
+"fold 5 Fusion_eq          AUC, EER, TAR == reported",TOLERANCE,max|diff| = 2.78e-17

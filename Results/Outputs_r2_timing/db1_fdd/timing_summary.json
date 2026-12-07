@@ -1,0 +1,104 @@
+{
+ "certificate": "Outputs_r2_timing/db1_fdd/timing_validation_v2.json",
+ "certificate_sha256": "f1a57cf30d48e895b6fea23294c808d7bd5a2b20715f7029db64298e20568c05",
+ "data_loader_override": "runtime only: num_workers=0; batch size 32 and shuffle=False unchanged",
+ "db": "db1",
+ "directed_match_computations_including_self": 6400,
+ "environment": {
+  "device": "cpu",
+  "numpy": "2.5.5",
+  "opencv": "5.1.0",
+  "opencv_advertised_threads": 24,
+  "python": "3.13.11",
+  "thread_caveat": "one process and one Torch/BLAS thread; OpenCV's macOS GCD backend has its own thread pool",
+  "thread_environment": {
+   "MKL_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1"
+  },
+  "torch": "2.15.0",
+  "torch_num_interop_threads": 1,
+  "torch_num_threads": 1
+ },
+ "flare": {
+  "commit": "7894bc53f5b986c2f78020fea1e5a4c26aa7d879",
+  "configuration": "FDD with voting-based pose alignment (extract_VotingPose.py, extract_FDD.py -p VotingPose), no enhancement, real-valued descriptors",
+  "local_patch": {
+   "changed_lines": 12,
+   "files": [
+    "extract_FDD.py",
+    "extract_VotingPose.py"
+   ],
+   "sha256_of_diff_text": "cd824434498e236d9bb3737e5b64d94f619eb8250afd66b0fd7360cc0e82aae0"
+  },
+  "model_files": [
+   {
+    "bytes": 170531285,
+    "file": "VotingPose.pth",
+    "sha256": "0d01f0d987f426f71e84248d247390025ec659c5c2ca4cc5d173e866cb8c7252"
+   },
+   {
+    "bytes": 179879719,
+    "file": "desc_model.pth.tar",
+    "sha256": "4cc3f656be2879f431f3e0d13369db3b2a2eeb6dfcddd336e9933657c194e07a"
+   },
+   {
+    "bytes": 201,
+    "file": "desc_configs.yaml",
+    "sha256": "616df359c8820efeb57ac7bacc7ba349c4403766bcbea3729ebe667c1ba6ecb9"
+   }
+  ],
+  "repository": "https://github.com/Yu-Yy/FLARE.git"
+ },
+ "image_evaluations_per_stage": 160,
+ "legacy_float32_score_gate": {
+  "manifest_completed": false,
+  "max_abs_difference": 1.5999999999349868e-06,
+  "status": "FAIL",
+  "tolerance": 1e-06
+ },
+ "model_timer_treatment": "upstream logged averages exclude model/image loading and preprocessing; displayed values are rounded by upstream logging",
+ "note": "Summary for the public bundle. The full record is not released: it contains the local patch to the third-party FLARE code and local paths, and its validation certificate binds pair-level score matrices. Values are copied from the full record, whose SHA-256 is given.",
+ "pose_comparison": {
+  "exact": true,
+  "n_side_evaluations": 160
+ },
+ "source_sha256": "10f709558c7549e9df18fcc25c23992ac8b509c68ae3cf0d214fd2f41d17aecc",
+ "stages": [
+  {
+   "denominator": 160,
+   "stage": "voting_pose",
+   "wall_seconds": 56.48901845794171,
+   "wall_seconds_per_evaluation": 0.3530563653621357
+  },
+  {
+   "denominator": 160,
+   "stage": "descriptors",
+   "wall_seconds": 83.23910708306357,
+   "wall_seconds_per_evaluation": 0.5202444192691473
+  },
+  {
+   "denominator": 6400,
+   "stage": "matching",
+   "wall_seconds": 0.01402258314192295,
+   "wall_seconds_per_evaluation": 2.191028615925461e-06
+  }
+ ],
+ "subset": "fingers 1-10, all eight impressions, identical files on query and gallery sides",
+ "summary_of": "Outputs_r2_timing/db1_fdd/timing_manifest.json",
+ "unique_images": 80,
+ "validation_v2": {
+  "checks": {
+   "accepted_full_score_binding": true,
+   "exact_poses": true,
+   "exact_representations": true,
+   "float64_formula_equivalence": true,
+   "official_float32_score_reproduction": true,
+   "raw_input_binding": true,
+   "scientific_provenance": true
+  },
+  "policy": "exact_representations_and_float64_formula_equivalence",
+  "status": "PASS"
+ },
+ "wall_treatment": "stage walls exclude module imports; extraction includes model construction/checkpoint loading, image loading/transforms and output writes; matching includes descriptor loading and CSV writing"
+}

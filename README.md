@@ -1,4 +1,4 @@
-# Fingerprint verification from ridge-pattern topology — replication code (release 1.1.0)
+# Fingerprint verification from ridge-pattern topology — replication code (release 1.2.0)
 
 Replication code for
 
@@ -10,7 +10,7 @@ The repository contains the complete analysis code and, under `Results/`, the ag
 
 ## What the code does
 
-Starting from raw FVC images, `Code/preprocess.py` produces enhanced binary ridge/valley maps. The pipeline (`Code/fingerprintTDA.R`) computes the ridge and valley Euclidean distance transforms of each map, downsamples them to 150 × 150, clamps and rounds them, and computes sublevel-set persistent homology (H₁, lower-star filtration on the triangulated grid, GUDHI through the R package TDA) globally and on 64 local patches. The resulting diagrams become Betti curves and persistence images. Eight verification methods score image pairs: three geometry baselines on the distance fields (unclamped, clamped and rounded as for persistence, and rigidly aligned), two untrained global topological summaries (Betti L¹, PI L²), a logistic model on pairwise topological features (TopoLR), a local optimal-transport matcher (LPOT) and their equal-weight fusion, with ablations and a tuned fusion as variants. Evaluation is identity-disjoint 5-fold cross-validation on FVC2000 DB1 (optical) and FVC2002 DB3 (capacitive) with finger-level bootstrap intervals, a public-domain minutiae matcher (NIST NBIS) under the identical protocol, a transfer of the DB1-fitted models to DB3, a fixed-model sensitivity experiment (six enhancement-parameter variants, four calibrated acquisition degradations of the probe) and a comparison with the cubical construction. The paper and its supplement specify every step; the code is the reference.
+Starting from raw FVC images, `Code/preprocess.py` produces enhanced binary ridge/valley maps. The pipeline (`Code/fingerprintTDA.R`) computes the ridge and valley Euclidean distance transforms of each map, downsamples them to 150 × 150, clamps and rounds them, and computes sublevel-set persistent homology (H₁, lower-star filtration on the triangulated grid, GUDHI through the R package TDA) globally and on 64 local patches. The resulting diagrams become Betti curves and persistence images. Eight verification methods score image pairs: three geometry baselines on the distance fields (unclamped, clamped and rounded as for persistence, and rigidly aligned), two untrained global topological summaries (Betti L¹, PI L²), a logistic model on pairwise topological features (TopoLR), a local optimal-transport matcher (LPOT) and their equal-weight fusion, with ablations and a tuned fusion as variants. Evaluation is identity-disjoint 5-fold cross-validation on FVC2000 DB1 (optical) and FVC2002 DB3 (capacitive) with finger-level bootstrap intervals, a public-domain minutiae matcher (NIST NBIS) under the identical protocol, a transfer of the DB1-fitted models to DB3, a fixed-model sensitivity experiment (six enhancement-parameter variants, four calibrated acquisition degradations of the probe) and a comparison with the cubical construction. Release 1.2.0 adds the analyses of the second revision (`Code/round2/`, see [Second revision](#second-revision-release-120)): three histogram controls of the distance fields, a position-only variant of LPOT, the reverse transfer, fusion diagnostics, training-seed and partition sensitivity, calibration on held-out training fingers, timing from the raw image, and a learned reference matcher. The paper and its supplement specify every step; the code is the reference.
 
 ## Two ways to use this repository
 
@@ -18,6 +18,7 @@ Starting from raw FVC images, `Code/preprocess.py` produces enhanced binary ridg
 
 ```bash
 python3 Code/make_tables.py --source-root Results --out tables      # 27 LaTeX fragments, byte-identical to the article's (any Python 3)
+python3 Code/round2/make_tables_r2.py --source-root Results --out tables   # the 20 fragments added in the second revision, likewise
 python3 Code/build_results_bundle.py check --final                    # the bundle's inventory, hashes, content policy and release scope
 pdflatex Figures/fig_sublevel_filtration.tex                         # the filtration schematic of Figure 2
 ```
@@ -42,6 +43,23 @@ pdflatex Figures/fig_sublevel_filtration.tex                         # the filtr
 
 Every run directory records its configuration, inputs (file names and md5s), folds and software versions in `run_manifest.rds`; `Code/verify_run_vs_canonical.R` and `Code/verify_analysis_vs_canonical.R` compare a new run with a reference run object by object. The directory names above are the ones every script expects by default; `Outputs_regen_v2` is the DB1 run and `Outputs_db3_v2` the DB3 run (historical names, kept so that every verified script works unchanged).
 
+## Second revision (release 1.2.0)
+
+`Code/round2/` holds the analyses added in the second revision; `Code/round2/README_R2.md` gives the run order, the checks each script makes before it writes anything, and the definitions fixed before the runs. All of them read the run directories of steps 2 to 6 above and write new directories; none changes a number of release 1.1.0, which `Code/round2/make_tables_r2.py` asserts (every value of the first-revision analyses must be reproduced exactly by the round-2 directories).
+
+| Analysis | Script | Writes |
+|---|---|---|
+| Histogram controls of the distance fields; position-only LPOT (DB1) | `r2_allpairs_store.R`, `r2_build_run.R`, `Code/bootstrap_ci.R` on the result, `r2_paired_differences.R` | `Outputs_r2_store_db*/`, `Outputs_r2_db1/`, `Outputs_r2_db3/` |
+| Reverse transfer, DB3-fitted models on DB1 | `r2_reverse_transfer.R` | `Outputs_db1_transfer/`, `Outputs_db1_transfer_recal/` |
+| Fusion diagnostics from stored scores | `r2_fusion_diagnostics.R` | `Outputs_r2_diagnostics/` |
+| Training-seed and partition sensitivity | `r2_seed_partition.R` | `Outputs_r2_variability/` |
+| Calibration on held-out training fingers | `r2_heldout_calibration.R` | `Outputs_r2_calibration/` |
+| Timing from the raw image (ours, NBIS, FDD) | `r2_timing.R`, `r2_timing_raw.py`, `fdd/timing_fdd80.py` | `Outputs_r2_timing/` |
+| Learned reference matcher (FDD) | `fdd/README.md`, `fdd/run_fdd.py` | `Outputs_r2_fdd/` |
+| Tables of the second revision | `make_tables_r2.py` | 20 LaTeX fragments |
+
+**The learned reference is third-party software that this repository does not contain.** FDD is the fixed-length dense descriptor of FLARE (Pan, Guan, Duan, Feng, Zhou, IEEE TIFS 21, 2026), run in the configuration its authors report as FDD: voting-based pose alignment, no enhancement models, real-valued descriptors. `Code/round2/fdd/README.md` says how to obtain the authors' code and models and how our wrappers call them; the wrappers contain none of that code. The records of our runs that contain a patch to that code, or pair-level scores of the licensed images, are not released. `Results/Outputs_r2_fdd/<db>/fdd_provenance_summary.json` and `Results/Outputs_r2_timing/db1_fdd/timing_summary.json` are licence-clean summaries of them (repository commit, model file hashes, the checks passed, times), derived by `Code/round2/fdd/release_summaries.py`, each with the SHA-256 of the record it summarizes. References in script headers to `R2_PLAN.md` are to the authors' revision plan, which is not part of the release; every definition it fixed is repeated in the script that implements it.
+
 ## Repository contents
 
 ```
@@ -59,6 +77,8 @@ Code/
   sensitivity/                  calibrate_degradations.py, degrade_raw.py, merge_preprocess_manifests.py,
                                 score_perturbed.R, run_realistic.R, run_sensitivity_bootstraps.R, compare_sensitivity_summaries.py
   make_tables.py, make_figures.R, make_block_diagram.py, build_results_bundle.py   tables, figures, the Results bundle
+  round2/                       second revision: README_R2.md, r2_*.R, r2_timing_raw.py, make_tables_r2.py,
+                                fdd/ (wrappers and validators for the learned reference; no third-party code)
 Code_cubical/                   cubical construction (cubical_ph.R via Python GUDHI), its run, test and comparison scripts
 Figures/                        fig_sublevel_filtration.tex (.tikz): the filtration schematic (pdflatex)
 Results/                        the released aggregate numbers (see above) with INVENTORY.json
@@ -90,7 +110,7 @@ FVC2000 DB1 (DB1_A, 100 fingers × 8 impressions, optical, 300 × 300 at 500 dpi
 
 ## Citation
 
-Please cite the paper (above) and, for the code, `CITATION.cff` (version 1.1.0; concept DOI 10.5281/zenodo.20772749).
+Please cite the paper (above) and, for the code, `CITATION.cff` (version 1.2.0; concept DOI 10.5281/zenodo.20772749).
 
 ## License
 

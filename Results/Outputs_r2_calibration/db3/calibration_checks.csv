@@ -1,0 +1,31 @@
+label,status,note
+fold 1 V23_full|a   unit-weight metrics == pipeline metrics,TOLERANCE,max|diff| = 3.11e-15
+fold 1 V23_full|b   unit-weight metrics == pipeline metrics,TOLERANCE,max|diff| = 3.11e-15
+fold 1 Fusion_eq|a  unit-weight metrics == pipeline metrics,TOLERANCE,max|diff| = 1.79e-14
+fold 1 Fusion_eq|b  unit-weight metrics == pipeline metrics,TOLERANCE,max|diff| = 3.33e-15
+fold 1 OT|a         unit-weight metrics == pipeline metrics,TOLERANCE,max|diff| = 1.09e-14
+fold 1 OT|b         unit-weight metrics == pipeline metrics,TOLERANCE,max|diff| = 1.09e-14
+fold 2 V23_full|a   unit-weight metrics == pipeline metrics,TOLERANCE,max|diff| = 1.01e-14
+fold 2 V23_full|b   unit-weight metrics == pipeline metrics,TOLERANCE,max|diff| = 1.01e-14
+fold 2 Fusion_eq|a  unit-weight metrics == pipeline metrics,TOLERANCE,max|diff| = 9.99e-16
+fold 2 Fusion_eq|b  unit-weight metrics == pipeline metrics,TOLERANCE,max|diff| = 2.5e-14
+fold 2 OT|a         unit-weight metrics == pipeline metrics,TOLERANCE,max|diff| = 9.66e-15
+fold 2 OT|b         unit-weight metrics == pipeline metrics,TOLERANCE,max|diff| = 9.66e-15
+fold 3 V23_full|a   unit-weight metrics == pipeline metrics,TOLERANCE,max|diff| = 1.5e-14
+fold 3 V23_full|b   unit-weight metrics == pipeline metrics,TOLERANCE,max|diff| = 1.5e-14
+fold 3 Fusion_eq|a  unit-weight metrics == pipeline metrics,TOLERANCE,max|diff| = 2.12e-14
+fold 3 Fusion_eq|b  unit-weight metrics == pipeline metrics,TOLERANCE,max|diff| = 5.77e-15
+fold 3 OT|a         unit-weight metrics == pipeline metrics,TOLERANCE,max|diff| = 3.22e-15
+fold 3 OT|b         unit-weight metrics == pipeline metrics,TOLERANCE,max|diff| = 3.22e-15
+fold 4 V23_full|a   unit-weight metrics == pipeline metrics,TOLERANCE,max|diff| = 7.55e-15
+fold 4 V23_full|b   unit-weight metrics == pipeline metrics,TOLERANCE,max|diff| = 7.55e-15
+fold 4 Fusion_eq|a  unit-weight metrics == pipeline metrics,TOLERANCE,max|diff| = 4.44e-15
+fold 4 Fusion_eq|b  unit-weight metrics == pipeline metrics,TOLERANCE,max|diff| = 9.88e-15
+fold 4 OT|a         unit-weight metrics == pipeline metrics,TOLERANCE,max|diff| = 1.1e-14
+fold 4 OT|b         unit-weight metrics == pipeline metrics,TOLERANCE,max|diff| = 1.1e-14
+fold 5 V23_full|a   unit-weight metrics == pipeline metrics,TOLERANCE,max|diff| = 2.58e-14
+fold 5 V23_full|b   unit-weight metrics == pipeline metrics,TOLERANCE,max|diff| = 2.58e-14
+fold 5 Fusion_eq|a  unit-weight metrics == pipeline metrics,TOLERANCE,max|diff| = 3e-15
+fold 5 Fusion_eq|b  unit-weight metrics == pipeline metrics,TOLERANCE,max|diff| = 1.33e-15
+fold 5 OT|a         unit-weight metrics == pipeline metrics,EXACT,
+fold 5 OT|b         unit-weight metrics == pipeline metrics,EXACT,
